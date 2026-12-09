@@ -1,0 +1,9 @@
+---
+import type { App } from '../data/apps';
+const { app } = Astro.props as { app: App };
+---
+<article class="app-card" data-app data-platforms={app.platforms.join(',')} data-categories={app.categories.join(',')} data-search={`${app.name} ${app.tagline} ${app.short}`.toLowerCase()} style={`--accent:${app.accent}`}>
+  <div class="app-card-top"><img class="app-icon" src={app.icon} width="88" height="88" loading="lazy" alt={`${app.name} icon`} /><div><p class="eyebrow">{app.categories[0]}</p><h3>{app.name}</h3><p class="tagline">{app.tagline}</p></div></div>
+  <p>{app.short}</p><div class="chips">{app.platforms.map(p => <span>{p}</span>)}<span>{app.price}</span></div>
+  <div class="card-actions"><a class="button small" href={`/apps/${app.slug}/`}>View details</a><a class="text-link" href={app.storeUrl} target="_blank" rel="noopener">App Store <span class="sr-only">for {app.name}</span></a></div>
+</article>

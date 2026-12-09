@@ -1,0 +1,47 @@
+---
+import '../styles/global.css';
+import '../styles/studio.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+interface Props { title?: string; description?: string; image?: string; schema?: object | object[]; }
+const { title='Small apps. Meaningful impact.', description='AstroLabs builds thoughtful software for Mac, iPhone, iPad and Android.', image='/assets/brand/social-card.svg', schema } = Astro.props;
+const pageTitle = title.includes('AstroLabs') ? title : `${title} — AstroLabs`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#09090d" />
+    <meta property="og:type" content="website" /><meta property="og:title" content={pageTitle} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={pageTitle} /><meta name="twitter:description" content={description} />
+    <script is:inline>
+      const saved = localStorage.getItem('astrolabs-theme');
+      document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
+    </script>
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <Header />
+    <main id="content"><slot /></main>
+    <Footer />
+    <script>
+      document.addEventListener('click', (event) => {
+        const target = event.target as HTMLElement;
+        const toggle = target.closest('[data-theme-toggle]');
+        if (toggle) {
+          const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = theme; localStorage.setItem('astrolabs-theme', theme);
+          toggle.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
+        }
+      });
+    </script>
+  </body>
+</html>
