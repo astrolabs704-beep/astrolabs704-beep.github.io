@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { allocation, deals, saleDate, saleEnds } from '../data/sale';
+
+const steps = [
+  'Choose your preferred app.',
+  'Select Claim Offer to open Apple’s redemption page.',
+  'Sign in with your Apple Account if prompted.',
+  'Review and confirm the discounted Lifetime Pro purchase.',
+  'Download and open the app.',
+  'Restore purchases in the app if needed.',
+];
+const faq = [
+  ['Is this a lifetime purchase?', 'Yes. These offers apply to eligible Lifetime Pro purchases. Review the purchase terms shown by Apple before confirming.'],
+  ['Are there recurring subscription charges?', 'The Lifetime Pro purchase is a one-time purchase. Manage any existing subscriptions separately through Apple.'],
+  ['Can I claim more than one app?', 'Yes, subject to Apple’s eligibility rules and availability for each offer.'],
+  ['Can I redeem on my Mac or iPhone?', 'Open the claim link on a supported Apple device and check the app’s compatibility on its App Store listing.'],
+  ['Why is the price different in my country?', 'App Store pricing and taxes vary by storefront. Apple displays the final local price before you confirm.'],
+  ['What if an offer code stops working?', 'Check the spelling and try the official claim link. The offer may be unavailable in your region, no longer have redemptions available, or be ineligible for your account.'],
+  ['When does the New Year sale end?', `Offers end on ${saleDate}, or earlier if their allocated redemptions are used.`],
+  ['How do I restore my Pro purchase?', 'Sign in with the Apple Account used to purchase Pro, then use Restore Purchases in the app if needed.'],
+];
+---
+<BaseLayout title="Astro Labs New Year Sale 2027 — Up to 95% OFF Apple Apps" description="Discover eight Astro Labs apps for Mac, iPhone and iPad. Get up to 95% off Lifetime Pro during our New Year Sale, featuring PDF tools, image editing and productivity utilities." image="/assets/sale/pagevale.webp">
+  <div class="sale-page" data-sale-ends={saleEnds}>
+    <section class="sale-hero">
+      <div class="shell">
+        <p class="sale-kicker">AstroLabs · New Year Sale 2027</p>
+        <h1>New Year. Better Apps.<br /><em>Incredible Deals.</em></h1>
+        <p class="lead">8 powerful apps. Up to 95% OFF Lifetime Pro. {allocation.toLocaleString('en-US')} promotional redemptions.</p>
+        <p>Upgrade your Apple experience with powerful PDF tools, image editing, productivity and everyday Mac utilities.</p>
+        <p class="sale-clock" data-sale-clock>Ends {saleDate}</p>
+        <a class="button sale-primary" href="#deals">Explore All Deals</a>
+        <ul class="sale-perks" aria-label="Campaign highlights">
+          <li>8 Apps</li><li>{allocation.toLocaleString('en-US')} Promotional Redemptions</li><li>Lifetime Pro</li><li>No Recurring Subscription</li>
+        </ul>
+      </div>
+    </section>
+    <section class="shell sale-section" id="deals">
+      <p class="sale-kicker">The collection</p>
+      <h2>Explore all eight offers</h2>
+      <p>Offers end {saleDate} or when their allocation is used. The {allocation.toLocaleString('en-US')} redemptions are the original campaign allocation.</p>
+      <div class="sale-grid">
+        {deals.map((deal, index) => (
+          <article class="sale-card">
+            <img src={deal.artwork} alt={`${deal.name} New Year Sale promotional artwork`} width={index === 3 ? 1536 : 1672} height={index === 3 ? 1024 : 941} loading="lazy" decoding="async" />
+            <div class="sale-card-body">
+              <p class="sale-kicker">Up to 95% OFF · Lifetime Pro</p>
+              <h3>{deal.name}</h3>
+              <p>{deal.short}</p>
+              <p>{deal.platforms.join(' · ')}</p>
+              <div class="sale-code"><code>{deal.code}</code><button type="button" data-copy-code={deal.code}>Copy Code</button></div>
+              <p class="sale-status" role="status"></p>
+              <div class="actions">
+                <a class="button sale-primary small" data-claim href={deal.claim} target="_blank" rel="noopener">Claim Offer</a>
+                <span data-ended hidden>Offer ended</span>
+                <a class="button secondary small" href={deal.storeUrl}>View on App Store</a>
+              </div>
+              <p class="sale-fine">Ends {saleDate} · {deal.capacity.toLocaleString('en-US')} allocated</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="shell sale-section">
+      <h2>How to claim an offer</h2>
+      <ol class="sale-steps">{steps.map(step => <li>{step}</li>)}</ol>
+      <p>Where supported, you can also enter your code in the App Store under <strong>Redeem Gift Card or Code</strong>. You can claim multiple app offers, subject to Apple’s eligibility requirements.</p>
+    </section>
+    <section class="shell sale-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+    </section>
+    <section class="shell sale-section">
+      <h2>Independent apps by AstroLabs</h2>
+      <p>AstroLabs develops native Apple apps for everyday work, with on-device processing where applicable. These Lifetime Pro offers are redeemed through the official App Store. No review or social media follow is required.</p>
+      <p>AstroLabs runs this campaign independently of Apple. Every offer is subject to regional pricing, Apple Account eligibility and redemption availability.</p>
+    </section>
+  </div>
+  <script>
+    import { saleEnds } from '../data/sale';
+    const deadline = Date.parse(saleEnds);
+    const clock = document.querySelector('[data-sale-clock]');
+    function updateClock() {
+      const remaining = deadline - Date.now();
+      if (remaining <= 0) {
+        if (clock) clock.textContent = 'New Year Sale Has Ended.';
+        document.querySelectorAll<HTMLElement>('[data-claim], [data-copy-code]').forEach(control => {
+          control.hidden = true;
+          control.removeAttribute('href');
+        });
+        document.querySelectorAll<HTMLElement>('[data-ended]').forEach(label => { label.hidden = false; });
+        return;
+      }
+      const seconds = Math.floor(remaining / 1000);
+      const days = Math.floor(seconds / 86400);
+      const hours = Math.floor(seconds / 3600) % 24;
+      const minutes = Math.floor(seconds / 60) % 60;
+      if (clock) clock.textContent = `${days}d ${hours}h ${minutes}m ${seconds % 60}s remaining`;
+      window.setTimeout(updateClock, Math.min(1000, remaining));
+    }
+    updateClock();
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && Date.now() >= deadline) updateClock();
+    });
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-code]').forEach(button => {
+      button.addEventListener('click', async () => {
+        const status = button.closest('article')?.querySelector('[role="status"]');
+        try {
+          await navigator.clipboard.writeText(button.dataset.copyCode ?? '');
+          if (status) status.textContent = 'Code copied.';
+        } catch {
+          if (status) status.textContent = 'Select and copy the displayed code.';
+        }
+      });
+    });
+  </script>
+</BaseLayout>

@@ -5,9 +5,20 @@
     <div class="nav-links" id="nav-links">
       <a href="/#apps">Apps</a><a href="/offers/">Offers</a><a href="/whats-new/">What's New</a><a href="/about/">About</a><a href="/support/">Support</a>
       <button class="theme-toggle" data-theme-toggle aria-label="Switch theme"><span aria-hidden="true">◐</span></button>
+      <a class="sale-nav" href="/new-year-sale/">New Year Sale <span class="sale-badge" data-active-sale hidden>95% OFF</span></a>
     </div>
   </nav>
   <script>
+    import { saleEnds } from '../data/sale';
+    const deadline = Date.parse(saleEnds);
+    const updateSale = () => {
+      const remaining = deadline - Date.now();
+      document.querySelectorAll<HTMLElement>('[data-active-sale]').forEach(item => {
+        item.hidden = remaining <= 0;
+      });
+      if (remaining > 0) window.setTimeout(updateSale, Math.min(remaining, 2_147_483_647));
+    };
+    updateSale();
     const button = document.querySelector('.menu-button'); const links = document.querySelector('.nav-links');
     button?.addEventListener('click', () => { const open = button.getAttribute('aria-expanded') === 'true'; button.setAttribute('aria-expanded', String(!open)); links?.classList.toggle('open', !open); });
     links?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { button?.setAttribute('aria-expanded','false'); links.classList.remove('open'); }));
