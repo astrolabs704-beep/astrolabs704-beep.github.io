@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Cloak Copy Privacy Policy" description="How Cloak Copy handles your files, permissions, local storage and purchases on iPhone, iPad and Mac.">
+  <section class="page-hero"><div class="shell">
+    <p class="eyebrow">Cloak Copy · Effective December 27, 2026</p>
+    <h1>Privacy policy</h1>
+    <p class="lead">Cloak Copy processes your scans on your device. AstroLabs does not receive the documents, photos or text you scan.</p>
+    <p><a href="/cloak-copy/support/">Cloak Copy support</a></p>
+  </div></section>
+  <section class="shell prose">
+    <h2>Scanning and permissions</h2>
+    <p>You choose which files and photos to open and when to paste from the clipboard. On supported devices, camera access lets you scan paper. Device authentication can protect the vault. The operating system handles authentication. Cloak Copy does not receive your biometric information.</p>
+    <p>Scanning uses local rules and on-device recognition. Cloak Copy does not send your documents or prompts to a hosted AI service. It requires no app account and uses no advertising, tracking or third-party analytics SDKs.</p>
+    <h2>Data stored on your device</h2>
+    <p>Vault contents, saved AI session names and replacement mappings are encrypted locally with device-held keys. Settings, profile names and rules use app preferences. Avoid including secrets in profile names. Portable vault backups are protected with a password you choose.</p>
+    <p>Report history is off by default. If enabled, up to 100 local summaries can include dates, categories, counts, verification results and output checksums. Identical copies may have the same checksum.</p>
+    <h2>Retention and deletion</h2>
+    <p>In Settings, choose a retention period or turn off report history. You can delete AI sessions, clear the vault or reset saved app data. Expired sessions are removed when the app checks them. Delete exported files and backups separately from wherever you saved them.</p>
+    <h2>Sharing and purchases</h2>
+    <p>When you copy, save or send content, your clipboard service, storage provider or chosen destination may process it according to its own policies. Resetting the app cannot erase copies you already shared.</p>
+    <p>Apple processes purchases. Cloak Copy checks purchase status and restores access through StoreKit. AstroLabs does not receive payment card details through the app.</p>
+    <h2>Privacy questions</h2>
+    <p><a href="/cloak-copy/support/#contact">Contact AstroLabs</a> with questions about this policy. Only include information needed to answer your question. Please keep private documents, passwords and vault contents out of support requests.</p>
+  </section>
+</BaseLayout>
+<style>
+  .prose { padding-bottom: 6rem; }
+  a { text-decoration: underline; text-underline-offset: .2em; }
+</style>

@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Cloak Copy Support" description="Get help with private scans, redaction, exports, backups and purchases on Mac, iPhone and iPad.">
+  <section class="page-hero"><div class="shell">
+    <p class="eyebrow">Cloak Copy · iPhone, iPad and Mac</p>
+    <h1>Support</h1>
+    <p class="lead">Try the sample invoice to practice redacting details without opening a personal document.</p>
+    <p><a href="#contact">Contact support</a> · <a href="/cloak-copy/privacy/">Privacy policy</a></p>
+  </div></section>
+  <section class="shell prose">
+    <h2>How do I protect a file?</h2>
+    <p>Open a file, choose a photo or paste text. Scan on device and review the suggestions. For an image, draw a solid box over anything the scan missed. Create a protected copy, inspect it and save it under a new name.</p>
+    <h2>What if the scan misses a name or covers too much?</h2>
+    <p>Check the orientation and try a sharper, evenly lit photo. Deselect an oversized suggestion and draw a box around just the value you want to hide. Zoom in to check the edges. Review every PDF page before sharing.</p>
+    <h2>Why is export blocked?</h2>
+    <p>Check for repeated values and letters left visible at the edge of a mask. For PDFs, review every page and try turning off searchable text. If verification still fails, keep the file private and contact support.</p>
+    <h2>How can I check location information?</h2>
+    <p>Open your photo in Recipient View and inspect its metadata. Choose the GPS removal option when available or clean the metadata and export a copy. Open the saved copy to check the result.</p>
+    <h2>Can I restore a name in a response?</h2>
+    <p>In AI preparation, open the session used to prepare your text. Paste the response and choose Restore known aliases. Only exact aliases from an available session can be restored. Permanent redactions cannot be reversed.</p>
+    <h2>How do I move my vault?</h2>
+    <p>Unlock Privacy Vault and export a portable backup before switching devices. Keep the password separately. On the new device, import and merge the backup. AI sessions are separate from vault backups.</p>
+    <h2>How do I restore Pro?</h2>
+    <p>Open Cloak Copy Pro and choose Restore purchases with the Apple Account you used to buy Pro. You can also <a href="https://apps.apple.com/account/subscriptions">manage subscriptions with Apple</a>.</p>
+    <h2 id="contact">Contact AstroLabs</h2>
+    <p><a href="https://github.com/astrolabs704-beep/astrolabs704-beep.github.io/issues/new?title=Cloak%20Copy%20support">Ask a question on GitHub</a> about Cloak Copy or its privacy practices. GitHub requires sign-in and posts are public. Include only the app version, operating system and steps to reproduce the issue with invented data. Never post personal details, files, passwords, vault entries or reports.</p>
+  </section>
+</BaseLayout>
+<style>
+  .prose { padding-bottom: 6rem; }
+  a { text-decoration: underline; text-underline-offset: .2em; }
+  #contact { scroll-margin-top: 7rem; }
+</style>
