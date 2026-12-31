@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://astrolabsapps.com',
+  site: 'https://astrolabs704-beep.github.io',
   output: 'static',
   redirects: {
     '/giveaway/': '/new-year-sale/#free-offers',
