@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { deals, freeTotal, paidTotal, saleName, saleEndLabel } from '../data/sale';
 const format = (value: number) => value.toLocaleString('en-US');
+const displayDeals = [...deals].reverse();
 const steps = ['Choose your preferred app.', 'Select Claim Free Lifetime or Get 95% Off Lifetime.', 'Open the official Apple redemption page.', 'Sign in with your Apple Account if requested.', 'Verify the displayed offer and price before confirming.', 'Download and open the application.', 'Restore purchases if necessary.'];
 const faqs = [
   ['Is Lifetime Pro really free?', 'The giveaway unlocks Lifetime Pro at zero cost for eligible accounts while the free allocation lasts. Check that Apple displays a zero-cost lifetime offer before confirming.'],
@@ -34,7 +35,7 @@ const faqs = [
       <h2>Choose your apps</h2>
       <p>{format(freeTotal + paidTotal)} total promotional redemptions allocated across free and paid offers.</p>
       <div class="sale-grid">
-        {deals.map((deal, index) => (
+        {displayDeals.map((deal, index) => (
           <article class="sale-card">
             <div class="sale-card-body">
               <div class="sale-app-heading">
