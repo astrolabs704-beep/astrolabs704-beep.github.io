@@ -27,6 +27,7 @@ export const deals = rows.map(([slug, free, paid, paidLimit, description, freeSt
   }
   return {
     ...app, description,
+    saleScreenshot: ["pagevale", "optic-canvas"].includes(slug) ? `/assets/sale/${slug}-mac.jpg` : app.screenshots[0],
     platforms: ['pagevale', 'optic-canvas'].includes(slug) ? ['macOS', 'iPhone', 'iPad'] : ['macOS'],
     offers: [offer('free', free, 1000, freeStatus), offer('paid', paid, paidLimit, paidStatus)],
   };

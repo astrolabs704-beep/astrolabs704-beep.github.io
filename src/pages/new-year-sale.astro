@@ -43,7 +43,7 @@ const faqs = [
                 <div><h3>{deal.name}</h3><p>{deal.platforms.join(' · ')}</p></div>
               </div>
               <p>{deal.description}</p>
-              <img class="sale-screenshot" src={deal.screenshots[0]} alt={`${deal.name} App Store screenshot`} width="800" height="500" loading="lazy" decoding="async" />
+              <img class="sale-screenshot" src={deal.saleScreenshot} alt={`${deal.name} on Mac`} width="800" height="500" loading="lazy" decoding="async" />
               <ul class="sale-features">{deal.features.slice(0, 4).map(feature => <li>{feature}</li>)}</ul>
               {deal.offers.map(offer => (
                 <section class:list={['sale-option', `sale-${offer.kind}`]} id={offer.kind === 'paid' && index === 0 ? 'discounted-offers' : undefined} data-offer data-status={offer.status} data-kind={offer.kind}>
