@@ -59,3 +59,62 @@
   .sale-badge { animation: none; }
   .sale-card:hover { transform: none; }
 }
+
+.sale-page {
+  --sale-bg: #10151e;
+  --sale-card: #181f2a;
+  --sale-text: #f4f7fb;
+  --sale-muted: #c0cbd8;
+  --sale-line: #394452;
+  --sale-free: #adf0cd;
+  --sale-paid: #c6deff;
+  --sale-free-bg: #203831;
+  --sale-paid-bg: #223550;
+  background: var(--sale-bg);
+  color: var(--sale-text);
+}
+[data-theme="light"] .sale-page {
+  --sale-bg: #f6f8fc;
+  --sale-card: #fff;
+  --sale-text: #182332;
+  --sale-muted: #475569;
+  --sale-line: #d8e1ec;
+  --sale-free: #135537;
+  --sale-paid: #214d8a;
+  --sale-free-bg: #e6f8ee;
+  --sale-paid-bg: #e9f2ff;
+  color-scheme: light;
+}
+.sale-page p { color: var(--sale-muted); }
+.sale-page .sale-kicker, .sale-page .sale-clock { color: var(--sale-free); }
+.sale-hero {
+  background: linear-gradient(115deg, var(--sale-free-bg), var(--sale-paid-bg));
+  border-color: var(--sale-line);
+}
+.sale-hero .lead { color: var(--sale-text); }
+.sale-perks li { border-color: var(--sale-line); background: var(--sale-card); }
+.sale-hero-actions { justify-content: center; }
+.sale-card, .sale-page details { background: var(--sale-card); border-color: var(--sale-line); }
+.sale-card:hover { border-color: var(--sale-line); }
+.sale-app-heading { display: flex; align-items: center; gap: 14px; }
+.sale-app-heading p { margin: 4px 0 0; }
+.sale-card .sale-app-heading img { width: 56px; height: 56px; border-radius: 13px; background: transparent; }
+.sale-card .sale-screenshot { background: var(--sale-bg); border-radius: 12px; }
+.sale-features { padding-left: 20px; color: var(--sale-muted); }
+.sale-option { padding: 16px; margin-block: 14px; border: 1px solid var(--sale-line); border-radius: 14px; scroll-margin-top: 90px; }
+.sale-option h4 { margin: 0; font-size: 1.1rem; }
+.sale-option p { margin: 6px 0; }
+.sale-free { --option-bg: var(--sale-free-bg); --option-ink: var(--sale-free); }
+.sale-paid { --option-bg: var(--sale-paid-bg); --option-ink: var(--sale-paid); }
+.sale-option, .sale-hero .button { background: var(--option-bg); color: var(--option-ink); }
+.sale-option .button { background: var(--option-ink); color: var(--option-bg); }
+.sale-code { background: var(--sale-card); }
+.sale-code code { color: var(--option-ink); }
+.sale-code button, .sale-page .button.secondary {
+  color: var(--sale-text);
+  background: var(--sale-card);
+  border-color: var(--sale-line);
+}
+.sale-free[data-current="Fully Claimed"] { opacity: .84; }
+.sale-free[data-current="Fully Claimed"] + .sale-paid { border-color: var(--sale-paid); box-shadow: 0 0 0 1px var(--sale-paid); }
+.sale-steps li::marker { color: var(--sale-free); }

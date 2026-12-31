@@ -5,16 +5,18 @@
     <div class="nav-links" id="nav-links">
       <a href="/#apps">Apps</a><a href="/offers/">Offers</a><a href="/whats-new/">What's New</a><a href="/about/">About</a><a href="/support/">Support</a>
       <button class="theme-toggle" data-theme-toggle aria-label="Switch theme"><span aria-hidden="true">◐</span></button>
-      <a class="sale-nav" href="/new-year-sale/">New Year Sale <span class="sale-badge" data-active-sale hidden>95% OFF</span></a>
+      <a class="sale-nav" href="/new-year-sale/">New Year Offers <span class="sale-badge" data-active-sale hidden>FREE</span></a>
     </div>
   </nav>
   <script>
-    import { saleEnds } from '../data/sale';
+    import { saleStarts, saleEnds } from '../data/sale';
+    const start = Date.parse(saleStarts);
     const deadline = Date.parse(saleEnds);
     const updateSale = () => {
-      const remaining = deadline - Date.now();
+      const now = Date.now();
+      const remaining = (now < start ? start : deadline) - now;
       document.querySelectorAll<HTMLElement>('[data-active-sale]').forEach(item => {
-        item.hidden = remaining <= 0;
+        item.hidden = now < start || now >= deadline;
       });
       if (remaining > 0) window.setTimeout(updateSale, Math.min(remaining, 2_147_483_647));
     };

@@ -1,111 +1,116 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { allocation, deals, saleDate, saleEnds } from '../data/sale';
-
-const steps = [
-  'Choose your preferred app.',
-  'Select Claim Offer to open Apple’s redemption page.',
-  'Sign in with your Apple Account if prompted.',
-  'Review and confirm the discounted Lifetime Pro purchase.',
-  'Download and open the app.',
-  'Restore purchases in the app if needed.',
-];
-const faq = [
-  ['Is this a lifetime purchase?', 'Yes. These offers apply to eligible Lifetime Pro purchases. Review the purchase terms shown by Apple before confirming.'],
-  ['Are there recurring subscription charges?', 'The Lifetime Pro purchase is a one-time purchase. Manage any existing subscriptions separately through Apple.'],
-  ['Can I claim more than one app?', 'Yes, subject to Apple’s eligibility rules and availability for each offer.'],
-  ['Can I redeem on my Mac or iPhone?', 'Open the claim link on a supported Apple device and check the app’s compatibility on its App Store listing.'],
-  ['Why is the price different in my country?', 'App Store pricing and taxes vary by storefront. Apple displays the final local price before you confirm.'],
-  ['What if an offer code stops working?', 'Check the spelling and try the official claim link. The offer may be unavailable in your region, no longer have redemptions available, or be ineligible for your account.'],
-  ['When does the New Year sale end?', `Offers end on ${saleDate}, or earlier if their allocated redemptions are used.`],
-  ['How do I restore my Pro purchase?', 'Sign in with the Apple Account used to purchase Pro, then use Restore Purchases in the app if needed.'],
+import { deals, freeTotal, paidTotal, saleName, saleEndLabel } from '../data/sale';
+const format = (value: number) => value.toLocaleString('en-US');
+const steps = ['Choose your preferred app.', 'Select Claim Free Lifetime or Get 95% Off Lifetime.', 'Open the official Apple redemption page.', 'Sign in with your Apple Account if requested.', 'Verify the displayed offer and price before confirming.', 'Download and open the application.', 'Restore purchases if necessary.'];
+const faqs = [
+  ['Is Lifetime Pro really free?', 'The giveaway unlocks Lifetime Pro at zero cost for eligible accounts while the free allocation lasts. Check that Apple displays a zero-cost lifetime offer before confirming.'],
+  ['Are there recurring subscription charges?', 'These lifetime offers are one-time unlocks without recurring charges.'],
+  ['Can I claim multiple apps?', 'Yes, subject to Apple Account eligibility and availability for each app.'],
+  ['What happens when the free allocation is exhausted?', 'You can choose the separate 95% off paid offer if it is still available.'],
+  ['Why is my redemption code not working?', 'Check the exact code, storefront, Apple Account eligibility, campaign dates and allocation availability.'],
+  ['Can I redeem an offer on my Mac?', 'Open the official redemption link on a compatible device and follow the App Store prompts.'],
+  ['Does PageVale work across Mac, iPhone and iPad?', 'PageVale supports Mac, iPhone and iPad. Check the App Store listing for device and operating-system requirements.'],
+  ['Does Optic Canvas work across Apple devices?', 'Optic Canvas supports Mac, iPhone and iPad. Check the App Store listing for compatibility.'],
+  ['Why does pricing vary between countries?', 'Apple uses regional storefront pricing. Review the displayed price before confirming a paid offer.'],
+  ['How do I restore my purchase?', 'Use Restore Purchases in the app while signed in with the Apple Account used to claim the offer.'],
+  ['When does the campaign end?', `The campaign ends ${saleEndLabel}. Individual offers can run out earlier.`],
 ];
 ---
-<BaseLayout title="Astro Labs New Year Sale 2027 — Up to 95% OFF Apple Apps" description="Discover eight Astro Labs apps for Mac, iPhone and iPad. Get up to 95% off Lifetime Pro during our New Year Sale, featuring PDF tools, image editing and productivity utilities." image="/assets/sale/pagevale.webp">
-  <div class="sale-page" data-sale-ends={saleEnds}>
-    <section class="sale-hero">
-      <div class="shell">
-        <p class="sale-kicker">AstroLabs · New Year Sale 2027</p>
-        <h1>New Year. Better Apps.<br /><em>Incredible Deals.</em></h1>
-        <p class="lead">8 powerful apps. Up to 95% OFF Lifetime Pro. {allocation.toLocaleString('en-US')} promotional redemptions.</p>
-        <p>Upgrade your Apple experience with powerful PDF tools, image editing, productivity and everyday Mac utilities.</p>
-        <p class="sale-clock" data-sale-clock>Ends {saleDate}</p>
-        <a class="button sale-primary" href="#deals">Explore All Deals</a>
-        <ul class="sale-perks" aria-label="Campaign highlights">
-          <li>8 Apps</li><li>{allocation.toLocaleString('en-US')} Promotional Redemptions</li><li>Lifetime Pro</li><li>No Recurring Subscription</li>
-        </ul>
-      </div>
-    </section>
-    <section class="shell sale-section" id="deals">
-      <p class="sale-kicker">The collection</p>
-      <h2>Explore all eight offers</h2>
-      <p>Offers end {saleDate} or when their allocation is used. The {allocation.toLocaleString('en-US')} redemptions are the original campaign allocation.</p>
+<BaseLayout title={saleName} socialTitle="8,000 Free Lifetime Unlocks Across 8 Apple Apps | AstroLabs" description="Celebrate 2027 with 8,000 free lifetime unlocks and 95% off Lifetime Pro across eight independent Apple apps." image="/assets/sale/giveaway-social.jpg">
+  <div class="sale-page">
+    <section class="sale-hero"><div class="shell">
+      <p class="sale-kicker">{saleName}</p>
+      <h1>8 Apps. 8,000 Free Lifetime Unlocks.</h1>
+      <p class="lead"><strong>Missed the giveaway? Get 95% off Lifetime Pro.</strong></p>
+      <p>Start 2027 with eight independent apps designed to make everyday tasks easier. From managing files and controlling your Mac to editing PDFs and processing images, choose the tools that work for you.</p>
+      <ul class="sale-perks">
+        <li>8 Independent Apps</li><li>{format(freeTotal)} Free Lifetime Unlocks</li><li>{format(paidTotal)} Discounted Purchases</li><li>95% Off Lifetime Pro</li>
+      </ul>
+      <p class="sale-clock" data-sale-clock>Opens January 1, 2027 at midnight IST</p>
+      <div class="actions sale-hero-actions"><a class="button sale-free" href="#free-offers">Explore Free Offers</a><a class="button sale-paid" href="#discounted-offers">Explore 95% Off Deals</a></div>
+    </div></section>
+    <section class="shell sale-section" id="free-offers">
+      <h2>Choose your apps</h2>
+      <p>{format(freeTotal + paidTotal)} total promotional redemptions allocated across free and paid offers.</p>
       <div class="sale-grid">
         {deals.map((deal, index) => (
           <article class="sale-card">
-            <img src={deal.artwork} alt={`${deal.name} New Year Sale promotional artwork`} width={index === 3 ? 1536 : 1672} height={index === 3 ? 1024 : 941} loading="lazy" decoding="async" />
             <div class="sale-card-body">
-              <p class="sale-kicker">Up to 95% OFF · Lifetime Pro</p>
-              <h3>{deal.name}</h3>
-              <p>{deal.short}</p>
-              <p>{deal.platforms.join(' · ')}</p>
-              <div class="sale-code"><code>{deal.code}</code><button type="button" data-copy-code={deal.code}>Copy Code</button></div>
-              <p class="sale-status" role="status"></p>
-              <div class="actions">
-                <a class="button sale-primary small" data-claim href={deal.claim} target="_blank" rel="noopener">Claim Offer</a>
-                <span data-ended hidden>Offer ended</span>
-                <a class="button secondary small" href={deal.storeUrl}>View on App Store</a>
+              <div class="sale-app-heading">
+                <img src={deal.icon} alt="" width="56" height="56" loading="lazy" />
+                <div><h3>{deal.name}</h3><p>{deal.platforms.join(' · ')}</p></div>
               </div>
-              <p class="sale-fine">Ends {saleDate} · {deal.capacity.toLocaleString('en-US')} allocated</p>
+              <p>{deal.description}</p>
+              <img class="sale-screenshot" src={deal.screenshots[0]} alt={`${deal.name} App Store screenshot`} width="800" height="500" loading="lazy" decoding="async" />
+              <ul class="sale-features">{deal.features.slice(0, 4).map(feature => <li>{feature}</li>)}</ul>
+              {deal.offers.map(offer => (
+                <section class:list={['sale-option', `sale-${offer.kind}`]} id={offer.kind === 'paid' && index === 0 ? 'discounted-offers' : undefined} data-offer data-status={offer.status} data-kind={offer.kind}>
+                  <h4>{offer.kind === 'free' ? 'Free Lifetime Pro' : '95% Off Lifetime Pro'}</h4>
+                  <p>{format(offer.limit)} redemptions allocated · {offer.kind === 'free' ? 'Zero-cost unlock' : 'One-time paid purchase'}</p>
+                  <div data-offer-controls hidden>
+                    <div class="sale-code"><code>{offer.code}</code><button type="button" data-copy-code={offer.code}>Copy Code</button></div>
+                    <p class="sale-status" role="status"></p>
+                    <a class="button small" data-claim={offer.url} target="_blank" rel="noopener">{offer.kind === 'free' ? 'Claim Free Lifetime' : 'Get 95% Off Lifetime'}</a>
+                  </div>
+                  <p data-offer-state>Upcoming</p>
+                </section>
+              ))}
+              <a class="button secondary small" href={deal.storeUrl}>View on App Store</a>
             </div>
           </article>
         ))}
       </div>
     </section>
     <section class="shell sale-section">
-      <h2>How to claim an offer</h2>
+      <h2>How to claim</h2>
       <ol class="sale-steps">{steps.map(step => <li>{step}</li>)}</ol>
-      <p>Where supported, you can also enter your code in the App Store under <strong>Redeem Gift Card or Code</strong>. You can claim multiple app offers, subject to Apple’s eligibility requirements.</p>
+      <p><strong>Before confirming a free claim, check that Apple shows a zero-cost lifetime offer.</strong></p>
     </section>
     <section class="shell sale-section">
       <h2>Frequently asked questions</h2>
-      {faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+      {faqs.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
     </section>
-    <section class="shell sale-section">
-      <h2>Independent apps by AstroLabs</h2>
-      <p>AstroLabs develops native Apple apps for everyday work, with on-device processing where applicable. These Lifetime Pro offers are redeemed through the official App Store. No review or social media follow is required.</p>
-      <p>AstroLabs runs this campaign independently of Apple. Every offer is subject to regional pricing, Apple Account eligibility and redemption availability.</p>
-    </section>
+    <footer class="shell sale-section"><small>AstroLabs is an independent developer. Apple does not sponsor this campaign. Offers are subject to availability, Apple Account eligibility and regional pricing.</small></footer>
   </div>
   <script>
-    import { saleEnds } from '../data/sale';
-    const deadline = Date.parse(saleEnds);
+    import { saleStarts, saleEnds } from '../data/sale';
+    const start = Date.parse(saleStarts);
+    const end = Date.parse(saleEnds);
     const clock = document.querySelector('[data-sale-clock]');
-    function updateClock() {
-      const remaining = deadline - Date.now();
-      if (remaining <= 0) {
-        if (clock) clock.textContent = 'New Year Sale Has Ended.';
-        document.querySelectorAll<HTMLElement>('[data-claim], [data-copy-code]').forEach(control => {
-          control.hidden = true;
-          control.removeAttribute('href');
+    const offers = document.querySelectorAll<HTMLElement>('[data-offer]');
+    let previousPhase = '';
+    function update() {
+      const now = Date.now();
+      const phase = now >= end ? 'Expired' : now < start ? 'Upcoming' : 'Available';
+      const remaining = Math.max(0, Math.floor(((now < start ? start : end) - now) / 1000));
+      const time = `${Math.floor(remaining / 86400)}d ${Math.floor(remaining / 3600) % 24}h ${Math.floor(remaining / 60) % 60}m ${remaining % 60}s`;
+      if (clock) clock.textContent = phase === 'Expired' ? 'New Year Giveaway & Sale has ended.' : `${phase === 'Upcoming' ? 'Opens in' : 'Ends in'} ${time}`;
+      if (phase !== previousPhase) {
+        offers.forEach(offer => {
+          const configured = offer.dataset.status;
+          const state = phase === 'Expired' || configured === 'Expired' ? 'Expired' : phase === 'Upcoming' ? 'Upcoming' : configured;
+          const active = state === 'Available';
+          const controls = offer.querySelector<HTMLElement>('[data-offer-controls]');
+          const claim = offer.querySelector<HTMLAnchorElement>('[data-claim]');
+          const label = offer.querySelector<HTMLElement>('[data-offer-state]');
+          if (controls) controls.hidden = !active;
+          if (active && claim?.dataset.claim) claim.href = claim.dataset.claim;
+          else claim?.removeAttribute('href');
+          if (label) {
+            label.hidden = active;
+            label.textContent = state === 'Fully Claimed' && offer.dataset.kind === 'free' ? 'All 1,000 free lifetime unlocks claimed.' : state ?? '';
+          }
+          offer.dataset.current = state;
         });
-        document.querySelectorAll<HTMLElement>('[data-ended]').forEach(label => { label.hidden = false; });
-        return;
+        previousPhase = phase;
       }
-      const seconds = Math.floor(remaining / 1000);
-      const days = Math.floor(seconds / 86400);
-      const hours = Math.floor(seconds / 3600) % 24;
-      const minutes = Math.floor(seconds / 60) % 60;
-      if (clock) clock.textContent = `${days}d ${hours}h ${minutes}m ${seconds % 60}s remaining`;
-      window.setTimeout(updateClock, Math.min(1000, remaining));
+      if (phase !== 'Expired') window.setTimeout(update, 1000);
     }
-    updateClock();
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && Date.now() >= deadline) updateClock();
-    });
+    update();
     document.querySelectorAll<HTMLButtonElement>('[data-copy-code]').forEach(button => {
       button.addEventListener('click', async () => {
-        const status = button.closest('article')?.querySelector('[role="status"]');
+        const status = button.closest('[data-offer]')?.querySelector('[role="status"]');
         try {
           await navigator.clipboard.writeText(button.dataset.copyCode ?? '');
           if (status) status.textContent = 'Code copied.';

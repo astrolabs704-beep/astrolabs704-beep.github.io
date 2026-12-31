@@ -39,6 +39,14 @@ Featured homepage apps are controlled with `featured: true`. Published apps are 
 
 ## Promotions
 
+The New Year campaign uses `src/data/sale.ts`. Each row ends with the free
+and paid status, in that order. Allowed values are `Upcoming`, `Available`,
+`Fully Claimed` and `Expired`. Rebuild and deploy after editing a status.
+The campaign opens at midnight IST on January 1, 2027 and closes at midnight
+Pacific Time at the start of February 28, 2027. The browser applies those
+schedule limits to all claim buttons. App Store Connect controls actual code
+eligibility and redemption capacity.
+
 The `offer` object in `src/data/apps.ts` controls the offer page. It is intentionally disabled. Before enabling it, verify the code, exact eligibility, expiration and redemption URL, then set `enabled: true`. Expired offers should be disabled during the same update.
 
 ## Prices and releases

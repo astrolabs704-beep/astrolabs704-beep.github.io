@@ -21,6 +21,16 @@ export const apps: App[] = [
   { id:6823207435, slug:'pagevale', name:'PageVale', tagline:'Everything PDF. One workspace.', short:'Everyday PDF operations in one focused iPhone and iPad toolkit.', full:'Combine documents, split PDFs, extract or insert pages, compress files and convert images to PDF. Processing happens on-device except when fetching a webpage you choose.', platforms:['iPhone','iPad'], categories:['Document Tools','Productivity'], features:['Merge and split PDFs','Extract, insert and replace pages','PDF compression','Images to PDF','Document organization','On-device document processing'], useCases:['Assemble a PDF from multiple files','Extract just the pages you need','Compress a document before sharing'], price:'Free · some tools require PageVale Pro', storeUrl:'https://apps.apple.com/us/app/pagevale-pdf-toolkit/id6823207435', icon:icon('pagevale'), screenshots:shots('pagevale'), accent:'#7c3aed', featured:true, version:'1.0.1', released:'2026-11-10', minimumOS:'iOS/iPadOS 18.0+' }
 ];
 
-export const upcoming = { enabled: true, name:'Optic Canvas', subtitle:'Image Toolkit', description:'An image toolkit for iPhone, iPad and Mac, designed for converting, resizing, compressing and editing images directly on the device.' };
+apps.push({
+  id: 6840287576, slug: 'optic-canvas', name: 'Optic Canvas', tagline: 'An on-device image toolkit.',
+  short: 'Convert, resize, compress and edit images directly on your device.',
+  full: 'Convert, resize, compress, crop and watermark images, or batch-process multiple images.',
+  platforms: ['Mac', 'iPhone', 'iPad'], categories: ['Productivity'],
+  features: ['Convert image formats', 'Resize and crop images', 'Compress files', 'Watermark and batch-process images'],
+  useCases: ['Prepare images for sharing', 'Resize a batch of photos'],
+  price: 'Free · optional Pro', storeUrl: 'https://apps.apple.com/us/app/optic-canvas/id6840287576',
+  icon: '/assets/apps/optic-canvas/icon.jpg', screenshots: ['/assets/apps/optic-canvas/screenshot-1.jpg'],
+  accent: '#a258d0', version: '1.0', released: '2026-12-12', minimumOS: 'See App Store listing',
+});
 export const offer = { enabled:false, app:'PageVale', discount:'70% OFF', code:'PAGEVALE70', expires:null as string | null, redemptionUrl:null as string | null };
 export const getApp = (slug: string) => apps.find(app => app.slug === slug);

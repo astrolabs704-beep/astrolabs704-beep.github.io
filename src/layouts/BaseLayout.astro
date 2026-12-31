@@ -4,8 +4,8 @@ import '../styles/studio.css';
 import '../styles/sale.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-interface Props { title?: string; description?: string; image?: string; schema?: object | object[]; }
-const { title='Small apps. Meaningful impact.', description='AstroLabs builds thoughtful software for Mac, iPhone, iPad and Android.', image='/assets/brand/social-card.svg', schema } = Astro.props;
+interface Props { title?: string; socialTitle?: string; description?: string; image?: string; schema?: object | object[]; }
+const { title='Small apps. Meaningful impact.', socialTitle, description='AstroLabs builds thoughtful software for Mac, iPhone, iPad and Android.', image='/assets/brand/social-card.svg', schema } = Astro.props;
 const pageTitle = title.includes('AstroLabs') ? title : `${title} — AstroLabs`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -20,8 +20,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#09090d" />
-    <meta property="og:type" content="website" /><meta property="og:title" content={pageTitle} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={new URL(image, Astro.site)} />
-    <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={pageTitle} /><meta name="twitter:description" content={description} />
+    <meta property="og:type" content="website" /><meta property="og:title" content={socialTitle ?? pageTitle} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={socialTitle ?? pageTitle} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={new URL(image, Astro.site)} />
     <script is:inline>
       const saved = localStorage.getItem('astrolabs-theme');
       document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
